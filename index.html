@@ -100,9 +100,10 @@ html:not(.js) .top{flex-wrap:wrap}
 .js .menu.ve{visibility:visible;pointer-events:auto;transition-delay:0s}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .menu,.pliego,.fold,.ve .fold,.abre g{transition:none}}
-#quien{padding:calc(var(--gap)/2) var(--edge)}
+#quien{padding:calc(var(--gap)/2) var(--edge) 0}
+#libros{padding-top:clamp(44px,5vw,72px)}
 #quien p{margin-top:26px}
-@media(max-width:860px){#quien{padding-top:26px;padding-bottom:26px}}
+@media(max-width:860px){#quien{padding-top:26px}}
 .books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,5vw,80px);margin:clamp(32px,4vw,60px) 0 34px;max-width:860px}
 .books figure{margin:0}
 .books img{width:100%;height:auto;aspect-ratio:384/600;object-fit:cover;filter:grayscale(1)}
