@@ -46,6 +46,10 @@ img,svg{max-width:100%;display:block}
 .hero{display:flex;align-items:flex-end;min-height:78vh;min-height:78svh}
 .leg>div{width:43%}
 .leg p{margin-top:26px}
+#servicios{--s:clamp(22px,2.5vw,36px);padding-bottom:var(--s)}
+#servicios~.leg{--s:clamp(22px,2.5vw,36px);padding-top:var(--s);padding-bottom:var(--s)}
+#servicios~.leg:last-child{padding-bottom:calc(var(--gap)/2)}
+@media(max-width:860px){#servicios,#servicios~.leg{--s:14px}#servicios~.leg:last-child{padding-bottom:26px}}
 .js .pag:not(.on){display:none}
 .pag:not(#inicio) h1{font-size:clamp(42px,5vw,78px)}
 .pag:not(#inicio) .leg:first-of-type{padding-top:clamp(40px,14vh,130px);min-height:70vh;min-height:70svh}
