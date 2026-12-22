@@ -35,12 +35,13 @@ a:hover{text-decoration-thickness:2px}
 img,svg{max-width:100%;display:block}
 .go{display:inline-block;padding:10px 0;font-style:italic}
 .trip{position:relative}
-.leg{min-height:64vh;min-height:64svh;display:flex;align-items:center;padding:5vh var(--edge);scroll-margin-top:18vh}
-.hero{min-height:100vh;min-height:100svh}
+.trip,#sitios{--gap:clamp(150px,26vh,270px)}
+.leg{padding:calc(var(--gap)/2) var(--edge);scroll-margin-top:22vh}
+.hero{display:flex;align-items:flex-end;min-height:78vh;min-height:78svh}
 .leg>div{width:43%}
 .leg p{margin-top:26px}
-.hold{position:absolute;inset:18vh var(--edge) 0 50%;pointer-events:none}
-.stage{position:sticky;top:18vh;height:64vh;height:64svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hold{position:absolute;inset:26vh var(--edge) 0 50%;pointer-events:none}
+.stage{position:sticky;top:26vh;height:48vh;height:48svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #cube{width:min(100%,74vh);height:auto;overflow:visible;pointer-events:auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .art{display:none}
 .ln{fill:none;stroke:var(--ink);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
@@ -216,29 +217,48 @@ html:not(.js) .top{flex-wrap:wrap}
 
 <style>
 .band{padding:clamp(56px,9vw,140px) var(--edge)}
-.site{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:24px clamp(28px,5vw,80px);padding-top:clamp(44px,6vw,90px)}
-.site h3{font-size:clamp(28px,2.6vw,40px)}
+#sitios{padding-top:calc(var(--gap)/2)}
+#sitios>p{margin-top:26px}
+.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,80px);margin-top:clamp(40px,5vw,76px)}
+.site h3{font-size:clamp(28px,2.6vw,40px);margin-top:30px}
 .site p{margin:14px 0 8px}
-.pair{display:grid;grid-template-columns:minmax(0,3.13fr) minmax(0,1fr);gap:clamp(10px,1.4vw,22px);align-items:start}
-.pair img{width:100%;height:auto;border:1px solid var(--ink);filter:grayscale(1);transition:filter .5s}
-.site:hover img,.site:focus-within img,.site.near img{filter:none}
-@media(max-width:860px){.site{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.pair img{transition:none}}
+.site svg{width:min(100%,300px);height:auto;overflow:visible}
+.cara{fill:var(--bg);stroke:var(--ink);stroke-width:1.15;stroke-linejoin:round}
+.hoja{opacity:0;transform:scale(.9) rotate(-8deg);transform-origin:130px 116px;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.25,1)}
+.figura{transition:transform .8s cubic-bezier(.2,.7,.25,1)}
+.site:hover .hoja,.site:focus-within .hoja,.site.near .hoja{opacity:.75;transform:none}
+.site:hover .figura,.site:focus-within .figura,.site.near .figura{transform:translateY(-5px)}
+@media(max-width:860px){#sitios{padding-top:52px}.sites{grid-template-columns:minmax(0,1fr);gap:52px}.site svg{width:220px}.site h3{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.hoja,.figura{transition:none}}
 </style>
 <section class="band" id="sitios">
   <h2>Tres sitios en uso</h2>
+  <p>Una misma hoja de papel, plegada a la medida de quien la usa.</p>
+  <div class="sites">
   <article class="site">
-    <div><h3>lcatalán</h3><p>Estudio jurídico, peritaje e investigación privada en Santiago.</p><a class="go" href="https://www.lcatalan.cl" target="_blank" rel="noopener">lcatalan.cl</a></div>
-    <div class="pair"><img src="img/lc.jpg" width="1374" height="868" alt="lcatalán en computador"><img src="img/lc-m.jpg" width="485" height="992" alt="lcatalán en teléfono"></div>
+    <svg viewBox="0 0 260 232" role="img" aria-label="Búho de papel plegado"><g class="hoja"><path id="pliegues" class="doblez" d="M130 6L240 116L130 226L20 116ZM130 6V226M20 116H240M75 61L185 171M185 61L75 171M75 61H185V171H75Z"/></g><g class="figura">
+      <path class="cara" d="M70 98L84 42L108 84L112 188L82 160ZM190 98L176 42L152 84L148 188L178 160Z"/><path fill="url(#ts)" d="M70 98L84 42L108 84L112 188L82 160Z"/><path fill="url(#tr)" d="M190 98L176 42L152 84L148 188L178 160Z"/>
+      <path class="cara" d="M130 104L108 84L112 188L130 206L148 188L152 84Z"/><path class="doblez" d="M130 126V206M110 136L130 152L150 136M111 160L130 176L149 160"/>
+      <path class="cara" d="M84 42L130 64V118L96 102ZM176 42L130 64V118L164 102Z"/><path fill="url(#ts)" d="M176 42L130 64V118L164 102Z"/>
+      <circle class="cara" cx="109" cy="82" r="10"/><circle class="cara" cx="151" cy="82" r="10"/><path fill="var(--ink)" d="M107.6 83a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M145.6 83a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0"/>
+      <path class="cara" d="M130 92L121 106L130 126L139 106Z"/><path fill="url(#tr)" d="M130 92L121 106L130 126L139 106Z"/></g><path class="canto" d="M60 206H200"/></svg>
+    <h3>lcatalán</h3><p>Estudio jurídico, peritaje e investigación privada en Santiago.</p><a class="go" href="https://www.lcatalan.cl" target="_blank" rel="noopener">lcatalan.cl</a>
   </article>
   <article class="site">
-    <div><h3>CLPC</h3><p>Comunidad Logística Portuaria Coquimbo, con noticias, socios y tráfico marítimo en vivo.</p><a class="go" href="https://www.clpc.cl" target="_blank" rel="noopener">clpc.cl</a></div>
-    <div class="pair"><img src="img/clpc.jpg" width="1374" height="868" loading="lazy" alt="CLPC en computador"><img src="img/clpc-m.jpg" width="485" height="992" loading="lazy" alt="CLPC en teléfono"></div>
+    <svg viewBox="0 0 260 232" role="img" aria-label="Barco de papel sobre el agua"><g class="hoja"><use href="#pliegues"/></g><g class="figura">
+      <path class="cara" d="M130 38L84 128H130ZM130 38L176 128H130Z"/><path fill="url(#tr)" d="M130 38L176 128H130Z"/>
+      <path class="cara" d="M16 100L88 128L72 182ZM244 100L172 128L188 182Z"/><path fill="url(#ts)" d="M16 100L88 128L72 182Z"/><path fill="url(#tr)" d="M244 100L172 128L188 182Z"/>
+      <path class="cara" d="M88 128H172L188 182H72Z"/><path class="doblez" d="M130 128V182M88 128L130 182L172 128"/></g><path class="canto" d="M22 194q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0M60 206q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0"/></svg>
+    <h3>CLPC</h3><p>Comunidad Logística Portuaria Coquimbo, con noticias, socios y tráfico marítimo en vivo.</p><a class="go" href="https://www.clpc.cl" target="_blank" rel="noopener">clpc.cl</a>
   </article>
   <article class="site">
-    <div><h3>Secret Vibes</h3><p>Tienda en línea de bienestar íntimo, para mayores de 18 años.</p><a class="go" href="https://www.secretvibes.cl" target="_blank" rel="noopener">secretvibes.cl</a></div>
-    <div class="pair"><img src="img/sv.jpg" width="1389" height="868" loading="lazy" alt="Secret Vibes en computador, con su control de edad"><img src="img/sv-m.jpg" width="500" height="992" loading="lazy" alt="Secret Vibes en teléfono"></div>
+    <svg viewBox="0 0 260 232" role="img" aria-label="Corazón de papel plegado"><g class="hoja"><use href="#pliegues"/></g><g class="figura">
+      <path class="cara" d="M130 72L108 46H68L44 72V106L130 196ZM130 72L152 46H192L216 72V106L130 196Z"/><path fill="url(#ts)" d="M130 72L152 46H192L216 72V106L130 196Z"/>
+      <path class="cara" d="M68 46L44 72L78 80ZM192 46L216 72L182 80ZM130 72L108 46L78 80L130 132ZM130 72L152 46L182 80L130 132Z"/><path fill="url(#ts)" d="M68 46L44 72L78 80Z"/><path fill="url(#tr)" d="M192 46L216 72L182 80ZM130 72L152 46L182 80L130 132Z"/>
+      <path class="doblez" d="M44 106L78 80M216 106L182 80"/></g><path class="canto" d="M60 206H200"/></svg>
+    <h3>Secret Vibes</h3><p>Tienda en línea de bienestar íntimo, para mayores de 18 años.</p><a class="go" href="https://www.secretvibes.cl" target="_blank" rel="noopener">secretvibes.cl</a>
   </article>
+  </div>
 </section>
 
 <style>
