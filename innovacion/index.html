@@ -206,7 +206,7 @@ html:not(.js) .top{flex-wrap:wrap}
           <g><rect width="200" height="200" fill="url(#ht)"/><use href="#f-pro" width="200" height="200"/></g>
         </g>
       </svg>
-      <p id="seen" style="font-style:italic;font-size:.82em;color:var(--soft);text-align:center;margin-top:14px;min-height:3em;max-width:24em"></p>
+      <p style="font-style:italic;font-size:.82em;color:var(--soft);text-align:center;margin-top:14px;max-width:24em">Siempre hay caras que no ves. Gira la caja.</p>
     </div>
   </div>
   <section class="leg" data-v="-14,150">
@@ -297,12 +297,11 @@ const draw=(x,y)=>{
   });
   return{faces,edges};
 };
-const names=['los talleres de IA','el desarrollo con IA','las personas','fuera de la caja','la ética empresarial','tu problema'];
 let views=[[-24,-34]],legs=[],giro=.14;
-const cube=document.getElementById('cube'),seen=document.getElementById('seen');
+const cube=document.getElementById('cube');
 const G=[...document.getElementById('faces').children],P=[...document.getElementById('edges').children];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,narrow=matchMedia('(max-width:860px)');
-let x=views[0][0],y=calm?views[0][1]:26,dx=0,dy=0,grab=null,raf=0,last='';
+let x=views[0][0],y=calm?views[0][1]:26,dx=0,dy=0,grab=null,raf=0;
 const goal=()=>{
   if(narrow.matches)return[views[0][0],views[0][1]-scrollY*giro];
   const mid=innerHeight/2,c=legs.map(l=>{const r=l.getBoundingClientRect();return r.top+r.height/2});
@@ -323,8 +322,6 @@ const step=()=>{
     if(a.on){G[i].setAttribute('transform',a.m);G[i].firstElementChild.setAttribute('opacity',a.h.toFixed(2))}
   });
   o.edges.forEach((a,i)=>{P[i].setAttribute('d',a.d);P[i].setAttribute('class',a.on?'':'no')});
-  const off=names.filter((n,i)=>!o.faces[i].on),s='Desde aquí no ves: '+off.slice(0,-1).join(', ')+' y '+off[off.length-1]+'.';
-  if(s!==last)seen.textContent=last=s;
   if(Math.abs(tx-x)+Math.abs(ty-y)>.05)wake();
 };
 const wake=()=>{raf=raf||requestAnimationFrame(step)};
