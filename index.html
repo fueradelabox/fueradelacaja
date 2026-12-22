@@ -35,7 +35,7 @@ a:hover{text-decoration-thickness:2px}
 img,svg{max-width:100%;display:block}
 .go{display:inline-block;padding:10px 0;font-style:italic}
 .trip{position:relative}
-.trip,#sitios{--gap:clamp(150px,26vh,270px)}
+.trip,#quien,#sitios{--gap:clamp(150px,26vh,270px)}
 .leg{padding:calc(var(--gap)/2) var(--edge);scroll-margin-top:22vh}
 .hero{display:flex;align-items:flex-end;min-height:78vh;min-height:78svh}
 .leg>div{width:43%}
@@ -237,6 +237,17 @@ html:not(.js) .top{flex-wrap:wrap}
   </section>
 </div>
 
+<style>
+#quien{padding:calc(var(--gap)/2) var(--edge)}
+#quien p{margin-top:26px}
+@media(max-width:860px){#quien{padding-top:26px;padding-bottom:26px}}
+</style>
+<section id="quien">
+  <h2>Quién te acompaña</h2>
+  <p>Soy Felipe Vicencio, consultor y autor. Tengo estudios de economía, innovación, diseño y filosofía, entre otros. Desde Coquimbo trabajo donde esas miradas se cruzan con la inteligencia artificial.</p>
+  <p>Trabajo con IA desde 2021, cuando coordiné un programa de salud que seguía a distancia a pacientes crónicos de zonas rurales. Hoy estoy a cargo del desarrollo de Booster AI y desarrollo Nesti. He escrito tres libros: <i>Innovar con Filosofía</i>, <i>Filosofía del Liderazgo</i> y <i>RATAs</i>.</p>
+  <p>¿Por qué alguien que escribe filosofía enseña IA? Porque mientras más avanza la IA, más falta hace lo humano: preguntarnos por qué innovamos y qué reflexión debe acompañar ese cambio. Por eso mis talleres parten de los problemas reales de cada equipo, y no de soluciones mágicas.</p>
+</section>
 <style>
 .nota{margin-top:20px;max-width:31em}
 .nota summary{list-style:none;cursor:pointer;display:inline-flex;align-items:baseline;gap:12px;padding:8px 0;font-style:italic}
