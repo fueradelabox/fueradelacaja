@@ -60,6 +60,7 @@ img,svg{max-width:100%;display:block}
 [data-p=etica] .gh{display:none}
 .hold{position:absolute;inset:26vh var(--edge) 0 50%;pointer-events:none}
 .stage{position:sticky;top:26vh;height:48vh;height:48svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#mina,#plano,#trazo,#dobleces{pointer-events:none}
 #cube{width:min(100%,74vh);height:auto;overflow:visible;pointer-events:auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .art{display:none}
 .ln{fill:none;stroke:var(--ink);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
@@ -176,6 +177,7 @@ html:not(.js) .top{flex-wrap:wrap}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <pattern id="ht" width="21" height="21" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path fill="none" stroke="var(--ink)" stroke-width=".7" d="M2 0V21M7.4 0V21M12.2 0V21M17.6 0V21"/><path fill="none" stroke="var(--ink)" stroke-width=".35" d="M4.4 0V21M14.8 0V21"/></pattern>
+<g class="ln" id="lapiz"><path class="pa" stroke="none" d="M34 18 58 13V11H72V10H186V8H204V9H430V8H452V13H486V15H508Q513 15 513 22T508 29H486V31H452V36H430V35H204V36H186V34H72V33H58V31L34 26Z"/><path d="M0 22H12M12 20.6V23.4M12 20.6H34V23.4H12M34 18 58 13V31L34 26ZM58 11H72V33H58ZM72 10H186V34H72Z"/><path d="M80 10V34M88 10V34M96 10V34M104 10V34M112 10V34M120 10V34M128 10V34M136 10V34M144 10V34M152 10V34M160 10V34M168 10V34M176 10V34M72 16H186M72 22H186M72 28H186" opacity=".55"/><path d="M186 8H204V36H186ZM204 9H430V35H204M204 17H430M204 27H430M430 8H452V36H430ZM452 13H486V31H452ZM486 15H508Q513 15 513 22T508 29H486Z"/><path class="pa" d="M438 4H318Q308 4 308 8H438Z"/><path class="pa" stroke="none" d="M290 10H344V34H290Z"/><text class="lb" x="317" y="29" text-anchor="middle" style="font-style:normal;font-size:21px">0.9</text></g>
 <symbol id="f-ia" viewBox="0 0 200 200" overflow="visible"><g class="ln"><path d="M26 34Q72 32 118 34L119 76Q86 77 52 76L38 89 39 76H26Z"/><path d="M40 47Q70 45 102 47M40 56H86M40 65Q66 64 95 65"/><path class="pa" d="M74 66Q126 64 174 66L175 111H160L161 124 147 111H75Z"/><path d="M88 79Q120 77 158 79M88 89H140M88 99Q112 98 150 99"/><path class="pa" d="M32 104Q66 103 102 104L103 136H54L42 148V136H32Z"/><path d="M44 115Q66 114 90 115M44 125H76"/><text class="lb" x="24" y="177">Talleres de IA</text></g></symbol>
 <symbol id="f-web" viewBox="0 0 200 200" overflow="visible"><g class="ln"><path d="M26 32Q100 30 174 32L175 146Q100 147 26 146Z"/><path d="M106 31 92 92 78 146M26 86 92 92 174 104M136 98 128 146"/><path d="M101 41 112 44M99 51 110 54M97 60 108 63M94 69 105 72M91 78 102 81M85 100 96 103M82 109 93 112M80 118 91 121M77 127 88 130M75 136 86 139M34 81 33 93M44 82 43 94M54 83 53 95M64 84 63 96M74 85 73 97M104 88 102 100M114 90 112 102M124 91 122 103M146 95 144 107M156 96 154 108M166 98 164 110M130 107 141 109M128 117 139 119M126 127 137 129M125 137 136 139"/><circle cx="58" cy="58" r="13"/><path d="M128 74 144 46 160 74ZM40 108H62V130H40ZM98 114H118M98 122H114M98 130H118M148 124 156 132 168 116"/><text class="lb" x="24" y="177">Desarrollo con IA</text></g></symbol>
 <symbol id="f-per" viewBox="0 0 200 200" overflow="visible"><g class="ln"><circle cx="44" cy="66" r="14"/><path d="M20 146V112Q21 88 44 88T68 112V146"/><circle cx="157" cy="60" r="14"/><path d="M132 146V108Q133 83 157 83T181 108V146"/><path class="pa" d="M56 146V98Q57 71 82 71T108 98V146"/><circle class="pa" cx="82" cy="47" r="15"/><path class="pa" d="M92 146V120Q93 96 116 96T140 120V146"/><circle class="pa" cx="116" cy="75" r="14"/><path d="M14 146Q100 145 187 146"/><text class="lb" x="24" y="177">Las personas</text></g></symbol>
@@ -200,6 +202,7 @@ html:not(.js) .top{flex-wrap:wrap}
   <div class="hold">
     <div class="stage">
       <svg id="cube" viewBox="-190 -178 380 356" role="img" aria-label="Caja dibujada a lápiz. En sus caras: talleres de IA, desarrollo con IA, las personas, fuera de la caja, ética empresarial y tu problema">
+        <g id="plano" class="ln" display="none"><g><rect class="pa" width="200" height="200"/><use href="#f-ia" width="200" height="200"/></g><g><rect class="pa" width="200" height="200"/><use href="#f-web" width="200" height="200"/></g><g><rect class="pa" width="200" height="200"/><use href="#f-per" width="200" height="200"/></g><g><rect class="pa" width="200" height="200"/><use href="#f-caja" width="200" height="200"/></g><g><rect class="pa" width="200" height="200"/><use href="#f-fil" width="200" height="200"/></g><g><rect class="pa" width="200" height="200"/><use href="#f-pro" width="200" height="200"/></g></g>
         <g id="edges" class="ln"><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/><path/></g>
         <g id="faces">
           <g><rect width="200" height="200" fill="url(#ht)"/><use href="#f-ia" width="200" height="200"/></g>
@@ -209,6 +212,8 @@ html:not(.js) .top{flex-wrap:wrap}
           <g><rect width="200" height="200" fill="url(#ht)"/><use href="#f-fil" width="200" height="200"/></g>
           <g><rect width="200" height="200" fill="url(#ht)"/><use href="#f-pro" width="200" height="200"/></g>
         </g>
+        <path id="trazo" class="ln" vector-effect="non-scaling-stroke"/><path id="dobleces" class="ln" vector-effect="non-scaling-stroke"/>
+        <g id="mina" display="none"><use href="#lapiz"/></g>
       </svg>
       <p style="font-style:italic;font-size:.82em;color:var(--soft);text-align:center;margin-top:14px;max-width:24em">Siempre hay caras que no ves. Gira la caja.</p>
     </div>
@@ -283,7 +288,7 @@ html:not(.js) .top{flex-wrap:wrap}
   <h2 style="padding:0 var(--edge);max-width:none"><span style="display:block;max-width:20em">Trabajemos juntos en la solución. Si logramos los resultados esperados, ambos obtenemos una retribución.</span></h2>
   <div style="padding:26px var(--edge) 0"><p>Cuando el resultado se puede medir, una parte de mi pago puede depender de él. Antes de partir acordamos por escrito qué se mide, en qué plazo y qué parte del pago depende de eso.</p></div>
   <div class="rule" aria-hidden="true"><hr>
-    <svg viewBox="0 0 520 44"><g class="ln" id="lapiz"><path d="M0 22H12M12 20.6V23.4M12 20.6H34V23.4H12M34 18 58 13V31L34 26ZM58 11H72V33H58ZM72 10H186V34H72Z"/><path d="M80 10V34M88 10V34M96 10V34M104 10V34M112 10V34M120 10V34M128 10V34M136 10V34M144 10V34M152 10V34M160 10V34M168 10V34M176 10V34M72 16H186M72 22H186M72 28H186" opacity=".55"/><path d="M186 8H204V36H186ZM204 9H430V35H204M204 17H430M204 27H430M430 8H452V36H430ZM452 13H486V31H452ZM486 15H508Q513 15 513 22T508 29H486Z"/><path class="pa" d="M438 4H318Q308 4 308 8H438Z"/></g></svg>
+    <svg viewBox="0 0 520 44"><use href="#lapiz"/></svg>
   </div>
 </section>
 
@@ -360,7 +365,7 @@ let views=[[-24,-34]],legs=[],giro=.14;
 const cube=document.getElementById('cube');
 const G=[...document.getElementById('faces').children],P=[...document.getElementById('edges').children];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,narrow=matchMedia('(max-width:860px)');
-let x=views[0][0],y=calm?views[0][1]:26,dx=0,dy=0,grab=null,raf=0;
+let x=views[0][0],y=calm?views[0][1]:26,dx=0,dy=0,grab=null,raf=0,dibujo=0;
 const goal=()=>{
   if(narrow.matches)return[views[0][0],views[0][1]-scrollY*giro];
   const mid=innerHeight/2,c=legs.map(l=>{const r=l.getBoundingClientRect();return r.top+r.height/2});
@@ -374,21 +379,107 @@ const goal=()=>{
 const step=()=>{
   raf=0;
   const g=goal(),tx=Math.max(-85,Math.min(85,g[0]+dx)),ty=g[1]+dy,f=calm||grab?1:.1;
-  x+=(tx-x)*f;y+=(ty-y)*f;
+  if(!dibujo){x+=(tx-x)*f;y+=(ty-y)*f}
   const o=draw(x,y);
   o.faces.forEach((a,i)=>{
     G[i].setAttribute('display',a.on?'inline':'none');
     if(a.on){G[i].setAttribute('transform',a.m);G[i].firstElementChild.setAttribute('opacity',a.h.toFixed(2))}
   });
   o.edges.forEach((a,i)=>{P[i].setAttribute('d',a.d);P[i].setAttribute('class',a.on?'':'no')});
-  if(Math.abs(tx-x)+Math.abs(ty-y)>.05)wake();
+  if(!dibujo&&Math.abs(tx-x)+Math.abs(ty-y)>.05)wake();
 };
 const wake=()=>{raf=raf||requestAnimationFrame(step)};
 addEventListener('scroll',()=>{if(!grab&&!narrow.matches){dx*=.9;dy*=.9}wake()},{passive:true});
 addEventListener('resize',wake);
-cube.onpointerdown=e=>{grab=[e.clientX,e.clientY,dx,dy];cube.setPointerCapture(e.pointerId);cube.style.cursor='grabbing'};
+cube.onpointerdown=e=>{dibujo&&dibujo();grab=[e.clientX,e.clientY,dx,dy];cube.setPointerCapture(e.pointerId);cube.style.cursor='grabbing'};
 cube.onpointermove=e=>{if(!grab)return;dy=grab[3]+(e.clientX-grab[0])*.5;if(e.pointerType==='mouse')dx=grab[2]-(e.clientY-grab[1])*.5;wake()};
 cube.onpointerup=cube.onpointercancel=()=>{grab=null;cube.style.cursor=''};
+const mina=document.getElementById('mina'),plano=document.getElementById('plano'),trazo=document.getElementById('trazo'),pliegues=document.getElementById('dobleces'),hojas=[...plano.children];
+const dibuja=()=>{
+  if(dibujo)dibujo();
+  const reales=['edges','faces'].map(i=>document.getElementById(i)),E0=.45;
+  const pon=([a,b,c])=>mina.setAttribute('transform',`translate(${a.toFixed(2)} ${b.toFixed(2)}) rotate(${c.toFixed(2)}) scale(.58) translate(0 -22)`);
+  // la mano toma el lápiz cerca de la punta: los dedos mueven la mina y la muñeca llega un poco después
+  let mano=null,paso_ms=0;
+  const toma=([px,py],demora)=>{
+    const meta=[px+112,py*.8-132],k=mano?1-Math.exp(-paso_ms/demora):1;
+    mano=mano?mez(mano,meta,k):meta;
+    pon([px,py,Math.atan2(mano[1]-py,mano[0]-px)*180/Math.PI]);
+  };
+  const lim=t=>Math.max(0,Math.min(1,t)),suave=t=>(t=lim(t),t*t*t*(t*(6*t-15)+10)),mez=(a,b,q)=>a.map((v,i)=>v+(b[i]-v)*q);
+  let id=0;
+  dibujo=()=>{cancelAnimationFrame(id);dibujo=0;reales.forEach(g=>g.removeAttribute('opacity'));plano.setAttribute('display','none');trazo.setAttribute('d','');pliegues.setAttribute('d','');mina.setAttribute('display','none');wake()};
+  [x,y]=goal();step();
+  reales.forEach(g=>g.setAttribute('opacity',0));plano.setAttribute('display','none');plano.removeAttribute('opacity');mina.removeAttribute('display');mina.setAttribute('opacity',0);
+  // la silueta de la caja desplegada: borde de arriba y borde de abajo, siempre de izquierda a derecha
+  const en=(a,b)=>[(a-2)*200*E0,(b-1.5)*200*E0],N=14;
+  const linea=l=>{
+    const V=l.map(c=>en(...c)),pts=[V[0]];
+    for(let i=1;i<V.length;i++){
+      const a=V[i-1],b=V[i],w=(i%3-1)*.7;
+      for(let j=1;j<=N;j++){const t=j/N,o=Math.sin(Math.PI*t)*w,q=t-.72*Math.sin(2*Math.PI*t)/(2*Math.PI);pts.push([a[0]+(b[0]-a[0])*q+(b[1]-a[1])/90*o,a[1]+(b[1]-a[1])*q-(b[0]-a[0])/90*o])}
+    }
+    return pts;
+  };
+  const arriba=linea([[0,2],[0,1],[1,1],[1,0],[2,0],[2,1],[3,1],[4,1],[4,2]]),abajo=linea([[0,2],[1,2],[1,3],[2,3],[2,2],[3,2],[4,2]]);
+  const dobleces=[[[1,1],[1,2]],[[2,1],[2,2]],[[3,1],[3,2]],[[1,1],[2,1]],[[1,2],[2,2]]].map(l=>'M'+l.map(c=>en(...c).join(' ')).join('L')).join('');
+  const texto=l=>'M'+l.map(c=>c[0].toFixed(2)+' '+c[1].toFixed(2)).join('L');
+  const dobla=(q)=>{
+    const r=(a,b)=>suave((q-a)/(b-a))*Math.PI/2,l=r(0,.7),d=r(.08,.78),a=r(.18,.86),t=d+r(.3,1),c=Math.cos,s=Math.sin;
+    const k=suave(q),e=E0+(1-E0)*k,dx=-100*E0*(1-k),gira=turn(x*k,y*k);
+    const u1=[c(d),0,-s(d)],u3=[c(l),0,s(l)],v4=[0,c(a),s(a)],o1=[100,-100,100];
+    const C=[
+      [[-100,-100,100],[1,0,0],[0,1,0]],
+      [o1,u1,[0,1,0]],
+      [o1.map((v,i)=>v+200*u1[i]),[c(t),0,-s(t)],[0,1,0]],
+      [[-100-200*u3[0],-100,100-200*u3[2]],u3,[0,1,0]],
+      [[-100,-100-200*v4[1],100-200*v4[2]],[1,0,0],v4],
+      [[-100,100,100],[1,0,0],[0,c(a),-s(a)]]
+    ].map(([o,u,v],i)=>{
+      const O=gira(o),U=gira(u),W=gira(v);
+      hojas[i].setAttribute('transform',`matrix(${[U[0]*e,U[1]*e,W[0]*e,W[1]*e,O[0]*e+dx,O[1]*e].map(n=>n.toFixed(4)).join(' ')})`);
+      hojas[i].lastElementChild.setAttribute('opacity',U[0]*W[1]-U[1]*W[0]>0?suave((q-.15)/.6).toFixed(3):0);
+      return[O[2]+100*U[2]+100*W[2],i];
+    }).sort((m,n)=>m[0]-n[0]).map(m=>m[1]);
+    if(C.some((n,i)=>plano.children[i]!==hojas[n]))C.forEach(n=>plano.append(hojas[n]));
+  };
+  const ini=arriba[0],fin1=arriba[arriba.length-1],fin2=abajo[abajo.length-1];
+  const entra=[-215,-30],sale=[225,-190];
+  // etapas: entra, borde de arriba, vuelve, borde de abajo, dobleces, pliegue, caja
+  const T=[300,1250,320,1000,60,850,320].reduce((a,v)=>[...a,a[a.length-1]+v],[0]);
+  const traza=(pts,r,antes)=>{
+    const g=(r+suave(r))/2*(pts.length-1),i=Math.min(pts.length-2,Math.floor(g)),p=mez(pts[i],pts[i+1],g-i);
+    trazo.setAttribute('d',antes+texto([...pts.slice(0,i+1),p]));toma(p,60);
+  };
+  let u=0,antes=0,corre=0,plegando=0;
+  const paso=t=>{
+    paso_ms=antes?Math.min(40,t-antes):0;u+=paso_ms;antes=t;
+    const e=T.findIndex(v=>u<v)-1,r=(u-T[e])/(T[e+1]-T[e]);
+    if(e<0)return dibujo();
+    if(e===0){toma(mez(entra,ini,suave(r)),40);mina.setAttribute('opacity',suave(u/250).toFixed(3))}
+    else if(e===1)traza(arriba,r,'');
+    else if(e===2){const p=mez(fin1,ini,suave(r));p[1]-=26*Math.sin(Math.PI*suave(r));trazo.setAttribute('d',texto(arriba));toma(p,40)}
+    else if(e===3)traza(abajo,r,texto(arriba));
+    else{
+      const v=u-T[4];
+      toma(mez(fin2,sale,suave(v/650)),40);mina.setAttribute('opacity',(1-suave((v-150)/450)).toFixed(3));
+      if(e===4){trazo.setAttribute('d',texto(arriba)+texto(abajo));pliegues.setAttribute('d',dobleces);pliegues.setAttribute('opacity',suave(r).toFixed(3))}
+      else{
+        dobla(lim((u-T[5])/850));
+        if(!plegando){plegando=1;plano.removeAttribute('display');trazo.setAttribute('d','');pliegues.setAttribute('d','')}
+        if(e===6){reales.forEach(g=>g.setAttribute('opacity',suave(r*2).toFixed(3)));plano.setAttribute('opacity',(1-suave(r*2-1)).toFixed(3))}
+      }
+    }
+    id=requestAnimationFrame(paso);
+  };
+  if(!('IntersectionObserver'in window))return dibujo();
+  const parte=()=>{
+    const io=new IntersectionObserver(l=>{if(l.some(e=>e.isIntersecting)){io.disconnect();if(dibujo&&!corre)corre=id=requestAnimationFrame(paso)}},{threshold:.5});
+    io.observe(cube);
+  };
+  if(document.readyState==='complete')parte();else addEventListener('load',()=>setTimeout(parte,300),{once:true});
+};
+cube.ondblclick=()=>calm||dibuja();
 const pag=document.querySelector('.pag');
 document.querySelectorAll('.top nav a').forEach(a=>{if(a.getAttribute('href')===location.pathname)a.setAttribute('aria-current','page')});
 legs=[...pag.querySelectorAll('.leg')];views=legs.map(l=>l.dataset.v.split(',').map(Number));giro=.04;
@@ -398,6 +489,7 @@ if(matchMedia('(hover:none)').matches&&'IntersectionObserver'in window){
   const io=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('near',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'});
   document.querySelectorAll('.site').forEach(s=>io.observe(s));
 }
+
 }
 </script>
 </body>
