@@ -728,6 +728,7 @@ function caja(){
 }
 const boton=(t,c,f,ty='button')=>{const b=el('button',c,t);b.type=ty;if(f)b.onclick=f;return b};
 const campo=(id,t,v,ty='text',ph)=>{const l=el('label','campo',t),i=el('input');i.type=ty;i.id='m-'+id;i.value=v||'';i.maxLength=160;if(ph)i.placeholder=ph;l.append(i);return l};
+const TAM=['1 a 9','10 a 49','50 a 199','200 o más'];
 const opciones=(n,t,O,v)=>{const s=el('fieldset');s.append(el('legend','',t));const d=el('div','op');for(const[k,x]of O){const l=el('label'),i=el('input');i.type='radio';i.name=n;i.value=k;i.checked=v==k;l.append(i,x);d.append(l)}s.append(d);return s};
 const elige=n=>$('f').querySelector(`input[name=${n}]:checked`)?.value||'';
 function toma(){ // lee la pantalla actual sin validar
@@ -736,7 +737,7 @@ function toma(){ // lee la pantalla actual sin validar
     if(p.k=='cifra')Object.assign(v,{hoy:$('hoy').value.trim(),meta:$('meta').value.trim(),fecha:$('fecha').value.trim(),med:elige('med')});
     else{v.t=$('t').value.trim();if(p.f)v.f=elige('fu')}
     if(V(p.k).ns&&!v.t&&!v.hoy)v.ns=1;S.r[p.k]=v}
-  else S.r.quien={n:$('qn').value.trim(),e:$('qe').value.trim(),m:$('qm').value.trim(),ok:$('qo').checked};
+  else S.r.quien={n:$('qn').value.trim(),e:$('qe').value.trim(),m:$('qm').value.trim(),tam:elige('tam'),ok:$('qo').checked};
 }
 function pinta(){
   const f=$('f');f.replaceChildren();$('extra').hidden=!S.i&&!S.listo;
@@ -751,7 +752,7 @@ function pinta(){
   }else{
     const v=V('quien');$('pasoN').textContent='Enviar';$('temaN').textContent='';
     const h=el('h2','','¿A dónde te devuelvo el análisis?');h.id='m-pq';h.tabIndex=-1;
-    f.append(h,el('p','ay','Vas a recibir tu caja revisada, la objeción más fuerte que le encuentro a tu idea y tres conversaciones que conviene tener antes de gastar plata.'),campo('qn','Tu nombre',v.n),campo('qe','Empresa y cargo',v.e),campo('qm','Tu correo',v.m,'email'));
+    f.append(h,el('p','ay','Vas a recibir tu caja revisada, la objeción más fuerte que le encuentro a tu idea y tres conversaciones que conviene tener antes de gastar plata.'),campo('qn','Tu nombre',v.n),campo('qe','Empresa y cargo',v.e),campo('qm','Tu correo',v.m,'email'),opciones('tam','¿Cuántas personas trabajan en la empresa? (opcional)',TAM.map(t=>[t,t]),v.tam));
     const l=el('label','cons'),c=el('input');c.type='checkbox';c.id='m-qo';c.checked=!!v.ok;l.append(c,el('span','','Acepto que Felipe Vicencio lea mis respuestas, las analice con ayuda de una IA y me escriba a este correo. Puedo pedirle que las borre.'));f.append(l);
     const z=el('input');z.id='m-web';z.name='web';z.type='text';z.tabIndex=-1;z.autocomplete='off';z.className='trampa';z.setAttribute('aria-hidden','true');f.append(z);
     const b=el('div','fila');b.append(boton('Enviar mis respuestas','p',null,'submit'),boton('Volver','t',()=>{toma();pasa(-1)}));f.append(b);
@@ -759,7 +760,7 @@ function pinta(){
   caja();
 }
 function texto(){
-  const o=['PRIMERA MIRADA SIN MOLDE',''],w=V('quien');o.push('Nombre: '+w.n,'Empresa y cargo: '+(w.e||'no indicado'),'Correo: '+w.m,'');
+  const o=['PRIMERA MIRADA SIN MOLDE',''],w=V('quien');o.push('Nombre: '+w.n,'Empresa y cargo: '+(w.e||'no indicado'),'Personas en la empresa: '+(w.tam||'no indicado'),'Correo: '+w.m,'');
   P.forEach((p,i)=>{const v=V(p.k);o.push(`${i+1}. ${p.q}`);if(p.k=='cifra'&&!v.ns)o.push(`Hoy: ${v.hoy||'sin cifra'} (${v.med=='si'?'medida':'estimada'})`,`Espera: ${v.meta||'por definir'}`,`Fecha: ${v.fecha||'sin fecha'}`);else{o.push(v.ns?'No lo sabe':v.t);if(p.f&&!v.ns)o.push('Cómo lo sabe: '+FU[v.f])}o.push('')});
   o.push('La cuenta: '+$('cuenta').textContent);return o.join('\n');
 }
