@@ -162,11 +162,16 @@ html:not(.js) .top{flex-wrap:wrap}
 .med span{border-top:1.3px solid var(--ink);padding-top:8px;font-size:clamp(16px,1.2vw,19px);line-height:1.3}
 @media(min-width:861px){
 .pag .hold{bottom:calc(12vh + 24px)}
-.pag#mirada .hold,.pag#metodo .hold,.pag#quien .hold{inset:clamp(14px,6vh,70px) var(--edge) 0 50%}
-#mirada .stage,#metodo .stage,#quien .stage{position:relative;top:0;height:100%}
-#mirada #cube,#metodo #cube,#quien #cube{width:min(100%,56vh)}
-.pag#mirada .leg:first-of-type,.pag#metodo .leg:first-of-type,.pag#quien .leg:first-of-type{min-height:max(70svh,470px)}
+.pag#metodo .hold,.pag#quien .hold{inset:clamp(14px,6vh,70px) var(--edge) 0 50%}
+#metodo .stage,#quien .stage{position:relative;top:0;height:100%}
+#metodo #cube,#quien #cube{width:min(100%,56vh)}
+.pag#metodo .leg:first-of-type,.pag#quien .leg:first-of-type{min-height:max(70svh,470px)}
 }
+#mirada .hold{display:none}
+.pag#mirada .leg:first-of-type{display:block;min-height:0;padding-block:clamp(18px,3.4vh,40px) 0}
+#mirada .leg>div{width:auto}
+.pag#mirada h1{font-size:clamp(33px,3.4vw,54px);max-width:none}
+#mirada .leg p{margin-top:14px;max-width:46em}
 #m-pq:focus{outline:none}
 #m-preguntas{padding-top:clamp(20px,3vw,44px);scroll-margin-top:0}
 .mq{font-size:18px}
@@ -354,10 +359,7 @@ html:not(.js) .top{flex-wrap:wrap}
   <section class="leg" data-v="54,-14">
     <div>
       <h1>Mira tu problema antes de buscarle solución</h1>
-      <p>Son once preguntas y unos quince minutos. Mientras respondes, la caja separa lo que tienes comprobado de lo que supones.</p>
-      <p>Al final me envías tus respuestas. Las leo, las analizo con ayuda de una IA y te devuelvo el resultado por correo en tres días hábiles.</p>
-      <a class="btn" href="#m-preguntas">Empezar</a>
-      <a class="go" style="margin-top:10px" href="/metodo/#partir">Qué viene después</a>
+      <p>Once preguntas, unos quince minutos. Al final me envías tus respuestas, las analizo con ayuda de una IA y te devuelvo el resultado por correo en tres días hábiles.</p>
     </div>
   </section>
   <div class="hold">
