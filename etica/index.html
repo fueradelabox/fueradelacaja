@@ -138,6 +138,14 @@ html:not(.js) .top{flex-wrap:wrap}
 .red.pleg li:not(.c1,.med){transform:rotateX(-80deg)!important;opacity:0}.red.pleg .c1{transform:none;opacity:1}
 }
 @media(prefers-reduced-motion:reduce){.red li{transition:none}}
+@media(min-width:861px){
+.pag:not(#inicio) .hold{bottom:calc(12vh + 24px)}
+.pag#mirada .hold{inset:clamp(14px,6vh,70px) var(--edge) 0 50%}
+#mirada .stage{position:relative;top:0;height:100%}
+#mirada #cube{width:min(100%,56vh)}
+.pag#mirada .leg:first-of-type{min-height:max(70svh,470px)}
+}
+#m-pq:focus{outline:none}
 #m-preguntas{padding-top:clamp(20px,3vw,44px);scroll-margin-top:0}
 .mq{font-size:18px}
 .mq [hidden]{display:none!important}
