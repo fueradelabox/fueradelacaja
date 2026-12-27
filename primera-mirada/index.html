@@ -178,7 +178,6 @@ html:not(.js) .top{flex-wrap:wrap}
 .mq [hidden]{display:none!important}
 .mq .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(34px,4vw,64px);align-items:start}
 .mq .caja{position:sticky;top:92px;max-height:calc(100vh - 110px);overflow-y:auto;padding:2px}
-.mq .mini{display:none;margin:-6px 0 16px}
 .mq p{max-width:none;margin:0 0 10px}
 .mq h2{font-size:clamp(26px,2vw,32px);line-height:1.2;margin:0 0 6px}
 .mq h3{font-size:19px;font-weight:600;letter-spacing:0;margin:0 0 4px}
@@ -203,16 +202,6 @@ html:not(.js) .top{flex-wrap:wrap}
 .mq .cara svg{width:48%;height:auto}
 .mq .cara.on{border:1.3px solid var(--ink);color:var(--ink);background:var(--bg);z-index:1}
 .mq .cara.aqui{outline:3px solid var(--ink);outline-offset:-3px;z-index:2;color:var(--ink)}
-.mq .esq{padding:4px 12px 10px;font-size:15px;line-height:1.35;align-self:end}
-.mq .esq b{display:block;font-weight:600}
-.mq .esq span,.mq .grupo li>span:first-child{overflow-wrap:anywhere}
-.mq .cuenta{padding:10px 0;border-block:1.3px solid var(--ink);margin-bottom:14px}
-.mq .grupo{margin-bottom:14px}
-.mq .grupo ul{list-style:none;margin:0;padding:0}
-.mq .grupo li{padding:6px 0;border-bottom:1px solid var(--dot);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline;font-size:17px}
-.mq .m{font-size:14.5px;text-align:right;max-width:13em;line-height:1.25;color:var(--soft)}
-.mq .m.respaldo{font-weight:600;color:var(--ink)}
-.mq .m.supuesto{font-style:italic;text-decoration:underline dashed 1px;text-underline-offset:3px}
 .mq pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.88em;background:var(--bg);border:1px solid var(--soft);padding:14px 16px;margin:12px 0 0;max-height:420px;overflow-y:auto}
 .mq fieldset{border:0;margin:14px 0 0;padding:0}
 .mq legend{padding:0;margin-bottom:6px}
@@ -253,18 +242,18 @@ html:not(.js) .top{flex-wrap:wrap}
 .mq .ej .nt{color:var(--soft);font-size:.82em;padding:9px 0 0 24px}
 @media(max-width:480px){.mq .ej .pli{padding:11px 24px 12px 18px;gap:11px;grid-template-columns:38px minmax(0,1fr)}.mq .ej li .ic{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){.mq .ej *{transition:none!important}}
+.mq.fin .cols{grid-template-columns:minmax(0,1fr)}
+.mq.fin .caja,.trip:has(~#m-preguntas.fin){display:none}
+#m-preguntas.fin{padding-top:clamp(40px,12vh,130px);min-height:52vh}
+.mq.fin h2{font-size:clamp(33px,3.4vw,54px);margin:18px 0 14px}
 .mq .cons{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:.9em}
 .mq .cons input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--ink)}
 @media(max-width:860px){
 .mq .cols{grid-template-columns:minmax(0,1fr)}
-.mq .caja{position:static;max-height:none}
-.mq .mini{display:block}
+.mq .caja{display:none}
 }
 @media(max-width:480px){
-.mq .grupo li{grid-template-columns:minmax(0,1fr);gap:2px}
-.mq .m{text-align:left;max-width:none}
 .mq .cara{font-size:12.5px}
-.mq .esq{font-size:14px;padding-inline:8px}
 }
 #breve{padding:0 var(--edge)}
 #libros{padding-top:clamp(44px,5vw,72px)}
@@ -386,17 +375,14 @@ html:not(.js) .top{flex-wrap:wrap}
   <div class="cols">
     <div>
       <div class="paso"><b id="m-pasoN"></b><span id="m-temaN"></span></div>
-      <p class="chico mini"><span id="m-miniN"></span> <a href="#m-caja">Ver la caja</a></p>
       <form id="m-f" autocomplete="off" novalidate></form>
       <p class="estado" id="m-estado" role="status"></p>
       <div class="fila" id="m-extra" hidden style="margin-left:-8px"><button class="t" id="m-nueva" type="button">Empezar de nuevo</button></div>
-      <p class="chico">No escribas nombres de otras personas: basta con su cargo. Si se trata de acoso, de violencia o de un juicio, este no es el lugar. En Chile, el acoso laboral va por el procedimiento de tu empresa o por la Dirección del Trabajo, y un juicio, por un abogado.</p>
+      <p class="chico" id="m-aviso">No escribas nombres de otras personas: basta con su cargo. Si se trata de acoso, de violencia o de un juicio, este no es el lugar. En Chile, el acoso laboral va por el procedimiento de tu empresa o por la Dirección del Trabajo, y un juicio, por un abogado.</p>
       <noscript><p>Estas preguntas necesitan JavaScript. También puedes escribirme a pensando@fueradelacaja.co.</p></noscript>
     </div>
     <div class="caja" id="m-caja">
       <div class="cruz" id="m-cruz"></div>
-      <p class="cuenta" id="m-cuenta" aria-live="polite"></p>
-      <div id="m-notas"></div>
     </div>
   </div>
 </section>
@@ -692,7 +678,6 @@ function notas(){
     L.push({cara:p.c,texto:(p.n?p.n+': ':'')+v.t,origen:p.f?(v.f&&v.f!='supongo'?'respaldo':'supuesto'):p.o,fuente:p.f?FU[v.f]:''})}
   return L;
 }
-const MAR=n=>({respaldo:'Con respaldo: '+n.fuente,supuesto:'Supuesto',pendiente:'Por averiguar',decision:'Decisión tuya',idea:'Idea por examinar'})[n.origen];
 const EJ={"empresas":[["constructora","Constructora, 120 personas"],["distribuidora","Distribuidora, 40 personas"],["servicios","Consultora, 90 personas"]],"problema":[["Los cambios en la obra se piden por WhatsApp, y la oficina se entera cuando llega la factura."],["Todos los meses recibimos unos 30 reclamos de clientes que ya habían reclamado por lo mismo."],["Algunos informes le llegan al cliente con errores, y no sabemos en cuáles se usó IA."]],"ultima":[["El lunes llegó la factura de un muro que nadie autorizó. El jefe de obra lo había pedido por WhatsApp un viernes en la tarde, tres semanas antes.","registro"],["El martes un cliente llamó tres veces por un pedido atrasado. Recién en la tercera llamada supimos que el camión no había salido.","vi"],["La semana pasada un cliente devolvió un informe porque citaba una norma que no existe.","dijo"]],"trabajo":[["El jefe de obra dice que una autorización puede tardar tres días, y que la obra no puede parar tanto tiempo.","dijo"],["En atención al cliente no saben qué responder, porque bodega les avisa tarde cuando un pedido se atrasa.","dijo"],["Creo que usan IA porque los plazos son cortos, pero no les he preguntado.","supongo"]],"sufre":[["Un subcontratista nos contó que terminó su trabajo y todavía no le pagamos, porque nadie encuentra la autorización.","dijo"],["Más que el atraso, al cliente le molestó que nadie le avisara. Tuvo a su gente esperando toda la tarde.","dijo"],["Supongo que el cliente que devolvió el informe ya no confía en nosotros, pero no lo hemos llamado.","supongo"]],"causa":[["Siempre pensamos que era desorden de la obra. Al revisar los mensajes, vimos que la mayoría de los cambios se pide los viernes en la tarde, cuando no hay quién autorice.","registro"],["En la empresa se dice que falta gente en atención al cliente.","supongo"],["Se dice que al equipo le falta cuidado. Nadie ha revisado si tiene reglas claras para usar IA.","supongo"]],"solucion":[["Comprar un programa de control de obras. Ya nos hicieron una demostración, pero no invitamos a los jefes de obra."],["Poner un chatbot que responda los reclamos."],["Prohibir la IA, o comprar un programa que detecte los textos escritos con ella."]],"cambia":[["Que el jefe de obra reciba una respuesta el mismo día, y que la oficina conozca el gasto antes de que llegue la factura."],["Que el cliente sepa del atraso antes de tener que llamarnos."],["Que una persona revise cada informe y responda por lo que dice."]],"limite":[["Ningún cambio que afecte la seguridad se hace sin revisión, aunque la obra se atrase."],["El cliente siempre tiene que poder hablar con una persona."],["Los datos de nuestros clientes no se ingresan a una IA sin su autorización."]],"pierde":[["Alguien de la oficina tendría que estar disponible los viernes en la tarde. No sé si estaría de acuerdo.","supongo"],["Las dos personas de atención al cliente temen que el chatbot las reemplace.","dijo"],["Quienes usan IA para escribir más rápido se demorarían más. Dos me dijeron que lo aceptan si les damos más plazo.","dijo"]],"cifra":[["Hoy 12 cambios al mes se hacen sin autorización, según las facturas. Queremos bajar a 2. Lo vamos a revisar el 30 de abril."],["Hoy tenemos 30 reclamos repetidos al mes, según nuestro registro. Queremos bajar a 15. Lo vamos a revisar el 31 de marzo."],["Hoy no sabemos cuántos informes salen con errores. Queremos que todos pasen por una revisión. Lo vamos a revisar el 15 de abril."]],"falta":[["No sabemos cuánto nos cuestan estos cambios al año, ni si pasa lo mismo en las otras obras."],["No he hablado con bodega ni con los choferes. Tampoco sé si los reclamos vienen todos de una misma ruta."],["No sé cuántas personas usan IA ni para qué. Falta preguntarles sin que se sientan controladas."]]};
 const FE={dijo:'Me lo dijo esa persona',vi:'Lo vi',registro:'Está en un registro',supongo:'Lo supongo'};
 const IE={constructora:'<path d="M52 176V44M76 176V44M52 44 64 18 76 44M52 76 76 108M76 76 52 108M52 140 76 172M76 108 52 140"/><path d="M22 52H182M64 18 170 52M64 18 26 52M22 52V70H40V52"/><path d="M146 52V92M130 92H162V112H130Z"/><path d="M104 176V138H188V176M132 138V176M160 138V176M104 157H188M12 176H192"/>',
@@ -712,21 +697,10 @@ function ejemplos(k){
   b.onclick=()=>{const v=d.classList.toggle('ab');b.setAttribute('aria-expanded',v);t.textContent=v?'Ocultar los ejemplos':'Ver tres ejemplos'};
   d.append(b,cu);return d;
 }
-let antes=new Set();
 function caja(){
-  const N=notas(),pa=S.listo||S.i>=P.length?'':P[S.i].c,C=V('cifra'),cz=$('cruz');cz.replaceChildren();
+  const N=notas(),pa=S.i>=P.length?'':P[S.i].c,C=V('cifra'),cz=$('cruz');cz.replaceChildren();
   for(const[k,n,pos]of CARAS){const on=N.some(x=>x.cara==k)||k=='cargo'&&C.hoy||k=='mirar'&&V('problema').t;
     const d=el('div','cara'+(on?' on':'')+(k==pa?' aqui':''));d.style.gridArea=pos;const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 200 200');s.setAttribute('aria-hidden','true');s.innerHTML=IC[k];d.append(s,el('span','',n));cz.append(d)}
-  const esq=(a,t,v)=>{const d=el('div','esq');d.style.gridArea=a;d.append(el('b','',t),el('span','',v));cz.append(d)};
-  const pr=V('problema').t||'';esq('1/3/2/5','El problema',pr?pr.length>150?pr.slice(0,147)+'…':pr:'Por escribir');
-  esq('3/3/4/5','Sabremos que resultó si',C.hoy||C.meta?`Hoy: ${C.hoy||'sin cifra'}${C.hoy&&C.med!='si'?' (estimada)':''}. Se espera: ${C.meta||'por definir'}. Se mira: ${C.fecha||'sin fecha'}.`:'Falta la cifra de hoy');
-  const r=N.filter(n=>n.origen=='respaldo').length,s=N.filter(n=>n.origen=='supuesto').length;
-  $('cuenta').textContent=$('miniN').textContent=r+s?`${r} con respaldo y ${s} ${s==1?'supuesto':'supuestos'}.`:'Todavía no hay nada anotado.';
-  const D=$('notas');D.replaceChildren();
-  for(const k of['mirar','examinar','novemos']){const L=N.filter(x=>x.cara==k);if(!L.length)continue;const g=el('div','grupo');g.append(el('h3','',NOM[k]));const u=el('ul');
-    for(const n of L){const li=el('li',antes.has(n.texto)?'':'nuevo');li.append(el('span','',n.texto),el('span','m '+n.origen,MAR(n)));u.append(li)}g.append(u);D.append(g)}
-  D.append(el('p','chico','Elegir y Coser quedan en blanco a propósito. Esos pasos se hacen con las personas que viven el problema.'));
-  antes=new Set(N.map(n=>n.texto));
 }
 const boton=(t,c,f,ty='button')=>{const b=el('button',c,t);b.type=ty;if(f)b.onclick=f;return b};
 const campo=(id,t,v,ty='text',ph)=>{const l=el('label','campo',t),i=el('input');i.type=ty;i.id='m-'+id;i.value=v||'';i.maxLength=160;if(ph)i.placeholder=ph;l.append(i);return l};
@@ -761,26 +735,38 @@ function pinta(){
   }
   caja();
 }
+const SABE={dijo:'se lo dijeron',vi:'lo vio',registro:'está en un registro'};
 function texto(){
-  const o=['PRIMERA MIRADA SIN MOLDE',''],w=V('quien');o.push('Nombre: '+w.n,'Empresa y cargo: '+(w.e||'no indicado'),'Personas en la empresa: '+(w.tam||'no indicado'),'Correo: '+w.m,'');
-  P.forEach((p,i)=>{const v=V(p.k);o.push(`${i+1}. ${p.q}`);if(p.k=='cifra'&&!v.ns)o.push(`Hoy: ${v.hoy||'sin cifra'} (${v.med=='si'?'medida':'estimada'})`,`Espera: ${v.meta||'por definir'}`,`Fecha: ${v.fecha||'sin fecha'}`);else{o.push(v.ns?'No lo sabe':v.t);if(p.f&&!v.ns)o.push('Cómo lo sabe: '+FU[v.f])}o.push('')});
-  o.push('La cuenta: '+$('cuenta').textContent);return o.join('\n');
+  const w=V('quien'),N=notas(),n=x=>N.filter(y=>y.origen==x).length;let cara='';
+  const o=['PRIMERA MIRADA SIN MOLDE','','Nombre: '+w.n,'Empresa y cargo: '+(w.e||'no indicado'),'Personas en la empresa: '+(w.tam||'no indicado'),'Correo: '+w.m,'',
+    `Lo que sabe: ${n('respaldo')}. Lo que supone: ${n('supuesto')}.`,''];
+  P.forEach((p,i)=>{const v=V(p.k);
+    if(p.c!=cara){cara=p.c;o.push(NOM[cara].toUpperCase(),'')}
+    o.push(`${i+1}. ${p.q}`);
+    if(v.ns)o.push('No lo sabe. Queda por averiguar.');
+    else if(p.k=='cifra')o.push(`Hoy: ${v.hoy||'sin cifra'}${v.hoy?` (${v.med=='si'?'medida':'estimada'})`:''}`,`Espera: ${v.meta||'por definir'}`,`Fecha: ${v.fecha||'sin fecha'}`);
+    else{o.push(v.t);
+      const m=p.f?(v.f=='supongo'?'Lo supone':'Lo sabe: '+SABE[v.f]):{idea:'Idea por examinar',decision:'Decisión suya',pendiente:'Por averiguar'}[p.o];
+      if(m)o.push('→ '+m)}
+    o.push('')});
+  return o.join('\n').trimEnd();
 }
 function final(f){
-  $('pasoN').textContent=ENVIO?'Enviado':'Borrador';$('temaN').textContent='';
-  f.append(el('h2','',ENVIO?'Recibí tus respuestas':'Esto es un borrador: no se envió nada'),el('p','ay',ENVIO?'Las voy a leer y te escribo a '+V('quien').m+' en tres días hábiles. Si quieres, guarda una copia.':'Cuando esté conectado, a '+CORREO+' llegará este mensaje.'));
-  copia(f);
+  $('pasoN').textContent='Enviado';$('temaN').textContent='';$('preguntas').classList.add('fin');$('extra').hidden=$('aviso').hidden=true;
+  if(!ENVIO)$('pasoN').textContent='Borrador';
+  f.append(el('h2','',ENVIO?'Tus respuestas ya me llegaron':'Esto es un borrador: no se envió nada'),el('p','',ENVIO?'No tienes que hacer nada más. Las leo y te escribo a tu correo en tres días hábiles.':'En el sitio, aquí va la confirmación. A '+CORREO+' llegaría este mensaje.'));
+  if(!ENVIO)copia(f);
+  try{sessionStorage.removeItem('sm3')}catch{} // al volver a entrar, parte de cero
 }
 function copia(f){
   const p=el('pre','',texto());p.id='m-msg';p.tabIndex=0;const n=el('span','chico'),b=el('div','fila');n.setAttribute('role','status');
   b.append(boton('Copiar el mensaje','p',()=>navigator.clipboard.writeText(texto()).then(()=>n.textContent='Copiado.',()=>n.textContent='No se pudo copiar. Selecciónalo abajo.')));
-  if(!ENVIO)b.append(boton('Corregir','t',()=>{S.listo=false;S.i=0;guarda();pinta()}));
   b.append(n);f.append(b,p);
 }
 let enviando=0;
 async function envia(){
   if(enviando)return;
-  const fin=()=>{S.listo=true;di('');guarda();pinta();$('pasoN').scrollIntoView({block:'start'})};
+  const fin=()=>{S.listo=true;di('');pinta();scrollTo({top:0,behavior:'instant'})};
   if(!ENVIO)return fin();
   enviando=1;const b=$('f').querySelector('[type=submit]');b.disabled=true;di('Enviando…');
   const w=V('quien');
@@ -797,7 +783,7 @@ function pasa(d){S.i=Math.max(0,Math.min(P.length,S.i+d));di('');guarda();pinta(
 $('f').onsubmit=e=>{e.preventDefault();toma();
   if(S.i<P.length){const p=P[S.i],v=V(p.k);
     if(p.k=='cifra'?!v.hoy&&!v.meta:!v.t)return di(p.k=='problema'?'Escribe el problema para seguir.':'Escribe una respuesta, o elige «No lo sé».',1);
-    if(p.f&&!v.f)return di('Marca cómo lo sabes. Si no estás seguro, es un supuesto.',1);
+    if(p.f&&!v.f)return di('Marca cómo lo sabes. Si no estás seguro, elige «Lo supongo».',1);
     return pasa(1)}
   const w=V('quien');if(!w.n)return di('Falta tu nombre.',1);if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(w.m))return di('Revisa el correo: ahí te devuelvo el análisis.',1);if(!w.ok)return di('Falta que aceptes que lea tus respuestas.',1);
   envia()};
