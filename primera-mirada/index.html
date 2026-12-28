@@ -730,7 +730,7 @@ function pinta(){
   }else{
     const v=V('quien');$('pasoN').textContent='Enviar';$('temaN').textContent='';
     const h=el('h2','','¿A dónde te devuelvo el análisis?');h.id='m-pq';h.tabIndex=-1;
-    f.append(h,el('p','ay','Vas a recibir tu caja revisada, la objeción más fuerte que le encuentro a tu idea y tres conversaciones que conviene tener antes de gastar plata.'),campo('qn','Tu nombre',v.n),campo('qe','Empresa y cargo',v.e),campo('qm','Tu correo',v.m,'email'),opciones('tam','¿Cuántas personas trabajan en la empresa? (opcional)',TAM.map(t=>[t,t]),v.tam));
+    f.append(h,el('p','ay','Vas a recibir tu caja revisada, la objeción más fuerte que le encuentro a tu idea y tres conversaciones que conviene tener antes de invertir.'),campo('qn','Tu nombre',v.n),campo('qe','Empresa y cargo',v.e),campo('qm','Tu correo',v.m,'email'),opciones('tam','¿Cuántas personas trabajan en la empresa? (opcional)',TAM.map(t=>[t,t]),v.tam));
     const l=el('label','cons'),c=el('input');c.type='checkbox';c.id='m-qo';c.checked=!!v.ok;l.append(c,el('span','','Acepto que Felipe Vicencio lea mis respuestas, las analice con ayuda de una IA y me escriba a este correo. Puedo pedirle que las borre.'));f.append(l);
     const z=el('input');z.id='m-web';z.name='web';z.type='text';z.tabIndex=-1;z.autocomplete='off';z.className='trampa';z.setAttribute('aria-hidden','true');f.append(z);
     const b=el('div','fila');b.append(boton('Enviar mis respuestas','p',null,'submit'),boton('Volver','t',()=>{toma();pasa(-1)}));f.append(b);
